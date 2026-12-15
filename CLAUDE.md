@@ -31,8 +31,9 @@ Tôi là dev backend 3 năm (TypeScript/NestJS, MySQL), làm mảng dealership/C
 - [x] Function: tham số mặc định, keyword argument, `*args`, `**kwargs`
 - [x] Class (Buổi 3 · Bài 1)
 - [x] dataclass (so với interface/DTO của TS), `field(default_factory=...)`
-- [ ] module, import, tổ chức file
-- [ ] LeetCode bằng Python: 2/3 (đã xong Two Sum, Contains Duplicate)
+- [x] module, import, tổ chức file (Buổi 4: `__name__`, package, `__init__.py`, import tương đối)
+- [ ] LeetCode bằng Python: 2/5 (đã xong Two Sum, Contains Duplicate; mục tiêu tuần 1–2 là 5–10 bài)
+- [ ] CLI nhỏ đọc file CSV (`csv.DictReader` → dataclass `Car`, `argparse`), dùng lại package `buoi04/dealership`
 - Đầu ra tuần 1–2 theo lộ trình: 5–10 bài LeetCode bằng Python + một CLI nhỏ đọc file CSV
 
 Để sau (đã ghi nhận): tiền dùng `Decimal` hoặc số nguyên thay vì float (Project 1); `ruff` ở tuần 11–12; `mypy`/`pyright` ở tuần 3–4; generator expression chính thức ở tuần 3–4.
@@ -40,6 +41,7 @@ Tôi là dev backend 3 năm (TypeScript/NestJS, MySQL), làm mảng dealership/C
 ## Nhật ký
 | Ngày | Đã làm | Ghi nhớ |
 |---|---|---|
+| 15/12/2026 | Buổi 4: module, `import` / `from ... import`, `__name__ == "__main__"`, package + `__init__.py`, import tương đối `.models` | Module chỉ chạy 1 lần rồi được cache, import lại không chạy lại; `from x import Y` không copy: sửa bên trong object thì cả hai tên thấy, gán lại thì không; trong package dùng `.models`, ngoài package dùng `dealership.models` (dấu `.` thay `/`), lỗi import lộ ra ngay ở dòng import lúc chạy |
 | 14/12/2026 | Buổi 3: class (`__init__`, `self`, `__repr__`, guard clause), `@dataclass`, `field(default_factory=list)` | `b = a` không copy, cùng 1 object (`is`); class thường `==` so object, dataclass `==` so field; default list/dict trong dataclass dùng `default_factory` |
 | 10/12/2026 | Buổi 2 · phần 2: tham số mặc định, keyword arg, `*args`, `**kwargs` | Không dùng list/dict làm giá trị mặc định (dùng `None`); args/kwargs chia theo cách gọi (có tên hay không), không theo kiểu giá trị; tiền không dùng float |
 | 10/12/2026 | Buổi 2 · phần 1: tuple, unpacking, set, Contains Duplicate | Chỉ raise khi hàm không có kết quả hợp lý; trả thẳng biểu thức bool; vòng lặp có thể dừng sớm |
