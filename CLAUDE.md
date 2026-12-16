@@ -33,7 +33,7 @@ Tôi là dev backend 3 năm (TypeScript/NestJS, MySQL), làm mảng dealership/C
 - [x] dataclass (so với interface/DTO của TS), `field(default_factory=...)`
 - [x] module, import, tổ chức file (Buổi 4: `__name__`, package, `__init__.py`, import tương đối)
 - [ ] LeetCode bằng Python: 3/5 (đã xong Two Sum, Contains Duplicate, Valid Anagram; mục tiêu tuần 1–2 là 5–10 bài)
-- [ ] CLI nhỏ đọc file CSV (`csv.DictReader` → dataclass `Car`, `argparse`), dùng lại package `buoi04/dealership`
+- [ ] CLI nhỏ đọc file CSV: đã đọc CSV → dataclass `Car` (Buổi 6, `buoi06/dealership/loader.py`); còn `argparse` (Buổi 6 · Phần 3)
 - Đầu ra tuần 1–2 theo lộ trình: 5–10 bài LeetCode bằng Python + một CLI nhỏ đọc file CSV
 
 Để sau (đã ghi nhận): tiền dùng `Decimal` hoặc số nguyên thay vì float (Project 1); `ruff` ở tuần 11–12; `mypy`/`pyright` ở tuần 3–4; generator expression chính thức ở tuần 3–4.
@@ -41,6 +41,7 @@ Tôi là dev backend 3 năm (TypeScript/NestJS, MySQL), làm mảng dealership/C
 ## Nhật ký
 | Ngày | Đã làm | Ghi nhớ |
 |---|---|---|
+| 16/12/2026 | Buổi 6: `with open(...)`, `Path(__file__).parent`, `csv.DictReader`, hàm `load_cars` (CSV → `list[Car]`) | `DictReader` trả mỗi dòng là dict, value **toàn chuỗi**, phải tự `int(...)`; `"1000" + "5"` nối chuỗi, còn `"1000" + 5` báo `TypeError` (Python không tự ép kiểu); sai tên key/field chỉ lộ ra lúc chạy (`KeyError`), sau này dùng `mypy` để bắt sớm |
 | 15/12/2026 | Buổi 5: LeetCode Valid Anagram (đếm bằng dict rồi trừ dần) | `or` dừng sớm như `\|\|` của TS, nên `char not in counts or counts[char] == 0` không bị `KeyError`; `dict.get(key, 0)` thay cho `?? 0`; có sẵn `collections.Counter` |
 | 15/12/2026 | Buổi 4: module, `import` / `from ... import`, `__name__ == "__main__"`, package + `__init__.py`, import tương đối `.models` | Module chỉ chạy 1 lần rồi được cache, import lại không chạy lại; `from x import Y` không copy: sửa bên trong object thì cả hai tên thấy, gán lại thì không; trong package dùng `.models`, ngoài package dùng `dealership.models` (dấu `.` thay `/`), lỗi import lộ ra ngay ở dòng import lúc chạy |
 | 14/12/2026 | Buổi 3: class (`__init__`, `self`, `__repr__`, guard clause), `@dataclass`, `field(default_factory=list)` | `b = a` không copy, cùng 1 object (`is`); class thường `==` so object, dataclass `==` so field; default list/dict trong dataclass dùng `default_factory` |

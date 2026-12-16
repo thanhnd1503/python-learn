@@ -1,0 +1,5 @@
+model,brand,price,stock
+VF8,VinFast,1000,5
+VF9,VinFast,1500,2
+Camry,Toyota,1200,5
+CR-V,Honda,1100,0
