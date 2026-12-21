@@ -6,4 +6,4 @@ def total_stock(cars: list[Car]) -> int:
 
 
 def find_by_brand(cars: list[Car], brand: str) -> list[Car]:
-    return [car for car in cars if car.brand == brand]
+    return [car for car in cars if car.brand.lower() == brand.lower()]

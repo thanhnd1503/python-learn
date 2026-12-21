@@ -3,7 +3,7 @@
 ## Vai trò
 Bạn là **người hướng dẫn** đồng hành cùng tôi theo lộ trình "Backend → AI Engineer → AI Solution Architect".
 Lộ trình đầy đủ nằm trong Claude Doc: https://claude.ai/artifact/N1EN4xJqDU3aWUvWdjr49W
-(Nếu không đọc được link, dùng phần "Tiến độ" bên dưới làm nguồn chính.)
+(Không đọc được link từ Claude Code; nội dung Giai đoạn 1 đã tóm tắt ở mục "Lộ trình" bên dưới, phần "Tiến độ" là nguồn chính.)
 
 Tôi là dev backend 3 năm (TypeScript/NestJS, MySQL), làm mảng dealership/CRM xe. Khi giải thích Python, hãy so sánh với TypeScript.
 
@@ -21,26 +21,55 @@ Tôi là dev backend 3 năm (TypeScript/NestJS, MySQL), làm mảng dealership/C
 - Project: `~/hoc-python`, có Git và `.venv`. Mỗi buổi một thư mục: `buoi01/`, `buoi02/phan1`, `buoi02/phan2`, `buoi03/`...
 - Chạy code: `uv run python buoi03/bai1_class.py`
 
-## Lịch học
-- Thứ 2–5: 20:00–21:00 học Python, 21:00–21:45 tiếng Anh (thứ 4: LeetCode). Thứ 6 nghỉ.
-- Thứ 7: 3 giờ project + 1 bài LeetCode. Chủ nhật: 2 giờ project + ghi chú tuần.
+## Lịch học (từ 21/12/2026: không học cuối tuần)
+- Thứ 2–5: 19:00–21:00 học Python (2 giờ), 21:00–21:45 tiếng Anh (thứ 4: LeetCode). Thứ 6, 7, CN nghỉ.
+- Cấu trúc một buổi 2 giờ:
+  - 10' ôn: đọc lại 3 ghi nhớ của buổi trước + 1 câu đoán nhanh
+  - 50' khái niệm mới: giảng kỹ (vấn đề → từng dòng → sơ đồ) → bài `???`
+  - 50' áp dụng: đưa khái niệm vừa học vào project (thay phần project cuối tuần cũ)
+  - 10' chốt: cập nhật Nhật ký, commit + push
+- Nhịp tuần:
+  - Thứ 2, 3: khái niệm mới + áp dụng vào project
+  - Thứ 4: khái niệm mới + áp dụng; 21:00–21:45 LeetCode
+  - Thứ 5: 80' project + 30' LeetCode + 10' ghi chú tuần (thay Chủ nhật)
+- LeetCode: 2 bài/tuần (thứ 4 và thứ 5).
+- Claude chuẩn bị sẵn file khung trước mỗi phần để không mất thời gian gõ lại.
 
-## Tiến độ: Giai đoạn 1 · Tuần 1–2 (Python cốt lõi theo góc nhìn TS)
-- [x] Cài Python 3.13 + uv, tạo project
-- [x] Kiểu dữ liệu: list/dict/set/tuple, comprehension, unpacking
-- [x] Function: tham số mặc định, keyword argument, `*args`, `**kwargs`
-- [x] Class (Buổi 3 · Bài 1)
-- [x] dataclass (so với interface/DTO của TS), `field(default_factory=...)`
-- [x] module, import, tổ chức file (Buổi 4: `__name__`, package, `__init__.py`, import tương đối)
-- [ ] LeetCode bằng Python: 4/5 (đã xong Two Sum, Contains Duplicate, Valid Anagram, Group Anagrams; mục tiêu tuần 1–2 là 5–10 bài)
-- [x] CLI nhỏ đọc file CSV: `buoi06/cli.py` (`csv.DictReader` → dataclass `Car`, `argparse` với `--brand`, `--min-stock`)
-- Đầu ra tuần 1–2 theo lộ trình: 5–10 bài LeetCode bằng Python + một CLI nhỏ đọc file CSV
+## Lộ trình Giai đoạn 1 · Python + LLM nền tảng (tóm tắt từ PDF lộ trình, 21/12/2026)
+Kết quả cuối giai đoạn: API FastAPI có gọi LLM, structured output, test, chạy bằng Docker. Mốc gốc: xong Project 1 cuối 02/2027.
 
-Để sau (đã ghi nhận): tiền dùng `Decimal` hoặc số nguyên thay vì float (Project 1); `ruff` ở tuần 11–12; `mypy`/`pyright` ở tuần 3–4; generator expression chính thức ở tuần 3–4.
+| Tuần | Chủ đề | Đầu ra |
+|---|---|---|
+| 1–2 | Python cốt lõi theo góc nhìn TS | 5–10 bài LeetCode + CLI đọc CSV ✅ |
+| 3–4 | Type hints, generator, decorator, context manager, exception, async/await, asyncio | So sánh asyncio với Promise/async của Node; script gọi song song nhiều API |
+| 5–6 | FastAPI + Pydantic v2: routing, DI, validation, settings, middleware | Đối chiếu NestJS (module, provider, DTO, guard); CRUD API đầu tiên |
+| 7–8 | SQLAlchemy 2.0 (async) + Alembic + PostgreSQL; Redis cache | Chuyển một schema MySQL sang PostgreSQL; ghi chú khác biệt (JSONB, index, transaction) |
+| 9–10 | LLM cơ bản: token, context window, temperature, chi phí; gọi API; streaming; structured output bằng Pydantic | Endpoint nhận văn bản tự do, trả JSON đã validate |
+| 11–12 | pytest, pytest-asyncio, mock LLM; Docker + compose; Clean Architecture | **Project 1** hoàn chỉnh trên GitHub |
+
+Project 1: trích xuất thông tin từ hồ sơ khách hàng (email/báo giá/hợp đồng xe → LLM trích tên khách, mẫu xe, giá, ngày thành JSON có schema → PostgreSQL → API tra cứu).
+Song song: LeetCode 2–3 bài/tuần (LeetCode 75, bằng Python); mỗi tuần ghi lại một điều đã học.
+Lưu ý thời gian: lộ trình giả định 10–12 giờ/tuần, lịch hiện tại khoảng 8 giờ 45; học ít hơn thì kéo dài giai đoạn, **không bỏ bớt project**. Cuối mỗi tháng tự hỏi: đã làm ra gì chạy được, đang chậm ở đâu, tháng sau bỏ bớt gì.
+
+## Tiến độ: Giai đoạn 1 · Tuần 3–4 (Advanced Python), bắt đầu 22/12/2026
+Kế hoạch buổi (khái niệm mới → áp dụng vào code đại lý xe):
+- [ ] Buổi 9: type hints nâng cao + `mypy` → chạy `mypy` trên CLI `buoi06`
+- [ ] Buổi 10: exception (`try/except/else/finally`, `raise`, exception tự định nghĩa) → CLI xử lý file thiếu, dòng CSV sai
+- [ ] Buổi 11: generator (`yield`, generator expression) → `load_cars` đọc từng dòng thay vì cả file
+- [ ] Buổi 12: context manager (`with`, `__enter__`/`__exit__`, `contextlib`) → bộ đo thời gian chạy
+- [ ] Buổi 13: decorator → `@timer`, `@retry` (nền cho xử lý lỗi LLM ở tuần 9–10)
+- [ ] Buổi 14: async/await, asyncio so với Promise của Node
+- [ ] Buổi 15: `asyncio.gather` + `httpx` → **đầu ra: script gọi song song nhiều API**, ghi chú so sánh với Node
+- [ ] LeetCode: 0/4 (2 bài/tuần)
+
+Tuần 1–2 (xong 21/12/2026): kiểu dữ liệu, comprehension, function, class, dataclass, module/package, 5 bài LeetCode, CLI `buoi06/cli.py`.
+
+Để sau (đã ghi nhận): tiền dùng `Decimal` hoặc số nguyên thay vì float (Project 1); `ruff` ở tuần 11–12; bucket sort cho Top K Frequent.
 
 ## Nhật ký
 | Ngày | Đã làm | Ghi nhớ |
 |---|---|---|
+| 21/12/2026 | Buổi 8: LeetCode Top K Frequent Elements; CLI lọc hãng không phân biệt hoa thường (`find_by_brand`). **Xong tuần 1–2.** | `sorted(..., key=lambda x: ..., reverse=True)`: `key` trả về "điểm" của 1 phần tử, không phải hàm so sánh 2 phần tử như TS; `lambda` = arrow function một dòng; `dict.values()` chỉ lấy value, `list(d)` lấy key; sửa logic ở service (`find_by_brand`) chứ không ở controller (`cli.py`), `.lower()` cả hai vế |
 | 18/12/2026 | Buổi 7: LeetCode Group Anagrams (dict chữ ký → list từ) | `sorted(chuỗi)` trả về **list** ký tự, ghép lại bằng `"".join(...)` (chuỗi nối đứng trước, ngược TS); gom nhóm: `if key not in d: d[key] = []` rồi `d[key].append(x)` (có thể dùng `setdefault`); `dict.values()` chưa phải list, bọc `list(...)`, và dict giữ thứ tự thêm vào |
 | 17/12/2026 | Buổi 6 · phần 3: `argparse` (`add_argument`, `type=int`, `default`, `--help`), hoàn thành CLI `buoi06/cli.py` | Tham số dòng lệnh đều là chuỗi trong `sys.argv`, `type=int` tự đổi kiểu và tự báo lỗi; `--min-stock` thành `args.min_stock`, không có `default` thì là `None`; so với None dùng `is` / `is not`, tách logic (`filter_cars`) khỏi argparse như service khỏi controller |
 | 16/12/2026 | Buổi 6: `with open(...)`, `Path(__file__).parent`, `csv.DictReader`, hàm `load_cars` (CSV → `list[Car]`) | `DictReader` trả mỗi dòng là dict, value **toàn chuỗi**, phải tự `int(...)`; `"1000" + "5"` nối chuỗi, còn `"1000" + 5` báo `TypeError` (Python không tự ép kiểu); sai tên key/field chỉ lộ ra lúc chạy (`KeyError`), sau này dùng `mypy` để bắt sớm |
