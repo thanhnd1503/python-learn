@@ -40,6 +40,7 @@ Kết quả cuối giai đoạn: API FastAPI có gọi LLM, structured output, t
 
 | Tuần | Chủ đề | Đầu ra |
 |---|---|---|
+| 22/12/2026 | Buổi 9: type hints không được kiểm tra khi chạy, `mypy` (`uv add --dev mypy`), thu hẹp kiểu `str \| None`, `mypy --strict` trên CLI, `__all__` | Python chạy cả khi sai kiểu (`"1000" * 2` → `"10001000"`), muốn kiểm tra phải chạy `mypy` như `tsc`; `if x is None: return ...` thu hẹp kiểu như `strictNullChecks`; mypy kiểm tra kiểu chứ không kiểm tra nội dung dữ liệu (`row["make"]` lọt qua), dữ liệu từ ngoài cần validate lúc chạy (Pydantic, tuần 5–6) |
 | 1–2 | Python cốt lõi theo góc nhìn TS | 5–10 bài LeetCode + CLI đọc CSV ✅ |
 | 3–4 | Type hints, generator, decorator, context manager, exception, async/await, asyncio | So sánh asyncio với Promise/async của Node; script gọi song song nhiều API |
 | 5–6 | FastAPI + Pydantic v2: routing, DI, validation, settings, middleware | Đối chiếu NestJS (module, provider, DTO, guard); CRUD API đầu tiên |
@@ -53,7 +54,7 @@ Lưu ý thời gian: lộ trình giả định 10–12 giờ/tuần, lịch hi�
 
 ## Tiến độ: Giai đoạn 1 · Tuần 3–4 (Advanced Python), bắt đầu 22/12/2026
 Kế hoạch buổi (khái niệm mới → áp dụng vào code đại lý xe):
-- [ ] Buổi 9: type hints nâng cao + `mypy` → chạy `mypy` trên CLI `buoi06`
+- [x] Buổi 9: type hints nâng cao + `mypy` → chạy `mypy --strict` trên CLI `buoi06` (thêm `__all__`)
 - [ ] Buổi 10: exception (`try/except/else/finally`, `raise`, exception tự định nghĩa) → CLI xử lý file thiếu, dòng CSV sai
 - [ ] Buổi 11: generator (`yield`, generator expression) → `load_cars` đọc từng dòng thay vì cả file
 - [ ] Buổi 12: context manager (`with`, `__enter__`/`__exit__`, `contextlib`) → bộ đo thời gian chạy
