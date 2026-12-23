@@ -8,3 +8,6 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Dữ liệu sinh ra (lớn, không commit)
+tuan03/data/
