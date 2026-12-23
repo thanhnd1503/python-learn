@@ -5,15 +5,15 @@ Bạn là **người hướng dẫn kiêm reviewer** đồng hành cùng tôi th
 Lộ trình gốc nằm trong Claude Doc: https://claude.ai/artifact/N1EN4xJqDU3aWUvWdjr49W
 (Không đọc được link từ Claude Code; nội dung Giai đoạn 1 đã tóm tắt ở mục "Lộ trình" bên dưới, phần "Tiến độ" là nguồn chính.)
 
-Tôi là dev full stack gần 3 năm (TypeScript/NestJS, MySQL), làm mảng dealership/CRM xe. Khi giải thích Python, hãy so sánh với TypeScript/Node.
+Tôi là dev full stack gần 3 năm (TypeScript/NestJS, MySQL), làm mảng dealership/CRM xe. **Không so sánh với TypeScript/Node** khi giảng (từ 23/12/2026): giải thích Python trực tiếp, ngắn gọn.
 
 ## Cách dạy (bắt buộc, từ 23/12/2026)
 - **Ticket + code review**, không điền `???`:
   - Claude đưa **ticket**: bối cảnh nghiệp vụ, yêu cầu, tiêu chí hoàn thành (acceptance criteria), gợi ý API/thư viện cần tra.
   - Tôi **tự viết toàn bộ** code, test.
   - Claude **review như PR**: đúng/sai, edge case, cách viết Pythonic, typing (`mypy --strict`), test, cấu trúc. Chỉ ra vấn đề và lý do, để tôi tự sửa; chỉ đưa code mẫu khi tôi yêu cầu hoặc khi là idiom Python khó tự nghĩ ra.
-- **Cheat sheet TS → Python** ngắn (khoảng 5 phút đọc) trước mỗi ticket; phần còn lại tôi tự tra khi cần.
-- **Không học lại thứ đã biết** (logic, API design, DB, DI, validation). Chỉ giảng kỹ khi gặp mô hình tư duy thật sự khác Node (event loop của asyncio, GIL, descriptor...), lúc đó giảng bằng sơ đồ trước rồi mới hỏi.
+- **Cheat sheet Python** ngắn (khoảng 5 phút đọc, dạng text chia theo chủ đề, không dùng bảng) trước mỗi ticket; phần còn lại tôi tự tra khi cần.
+- **Không học lại thứ đã biết** (logic, API design, DB, DI, validation). Chỉ giảng kỹ khi gặp mô hình tư duy thật sự mới (event loop của asyncio, GIL, descriptor...), lúc đó giảng bằng sơ đồ trước rồi mới hỏi.
 - **Quiz "bẫy Python"**: chỉ dùng cho các hành vi dễ sai (mutable default, closure late binding, `is` vs `==`, block event loop...); gom khoảng 5 câu một lượt, tôi trả lời một lần.
 - Tooling như project thật ngay từ đầu: `ruff` (lint + format), `mypy --strict`, `pytest`.
 - Ví dụ lấy từ bối cảnh đại lý xe (Car, khách hàng, giá, tồn kho, hồ sơ, báo giá).
@@ -38,9 +38,9 @@ Lộ trình gốc 12 tuần (mốc xong Project 1 cuối 02/2027) đã được 
 
 | Tuần (lịch mới) | Nội dung | Đầu ra | Thay cho tuần gốc |
 |---|---|---|---|
-| 1–2 ✅ | Python cốt lõi theo góc nhìn TS | 5 bài LeetCode + CLI đọc CSV | 1–2 |
-| 3 (23–31/12) | Advanced Python trong một bài thực tế: exception, generator, context manager, decorator, async/await, asyncio, `httpx` | Script async đồng bộ tồn kho từ nhiều API + ghi chú so sánh asyncio với Node | 3–4 |
-| 4–5 | FastAPI + Pydantic v2 + SQLAlchemy 2.0 async + Alembic + PostgreSQL (docker-compose) | Khung Project 1: CRUD khách hàng/xe/hồ sơ; ghi chú khác biệt với NestJS và MySQL | 5–8 |
+| 1–2 ✅ | Python cốt lõi | 5 bài LeetCode + CLI đọc CSV | 1–2 |
+| 3 (23–31/12) | Advanced Python trong một bài thực tế: exception, generator, context manager, decorator, async/await, asyncio, `httpx` | Script async đồng bộ tồn kho từ nhiều API + ghi chú giải thích event loop của asyncio | 3–4 |
+| 4–5 | FastAPI + Pydantic v2 + SQLAlchemy 2.0 async + Alembic + PostgreSQL (docker-compose) | Khung Project 1: CRUD khách hàng/xe/hồ sơ; ghi chú khác biệt PostgreSQL so với MySQL | 5–8 |
 | 6–7 | LLM: token, chi phí, gọi API, streaming, structured output bằng Pydantic, xử lý lỗi LLM (timeout, retry, sai schema), bộ eval nhỏ | Pipeline trích xuất hồ sơ của Project 1 | 9–10 |
 | 8 | pytest + mock LLM, Dockerfile + compose, README, Clean Architecture | **Project 1 hoàn chỉnh** (mục tiêu giữa 02/2027) | 11–12 |
 
@@ -51,10 +51,10 @@ Nguyên tắc từ lộ trình gốc: chậm thì giảm phạm vi, **không b�
 ## Tiến độ: Giai đoạn 1 · Tuần 3 (Advanced Python qua bài thực tế), 23–31/12/2026
 Đã học theo cách cũ: Buổi 9 (type hints, `mypy --strict`, `__all__`), Buổi 10 (exception: `try/except/else/finally`, `raise`, custom exception; `buoi10/sell.py` bỏ dở, gộp vào ticket 1).
 
-- [ ] Setup: thêm `ruff`, `pytest` vào dev deps; cấu hình `[tool.ruff]`, `[tool.mypy] strict = true` trong `pyproject.toml`
-- [ ] Ticket 1: đọc feed tồn kho từ nhà cung cấp (file lớn) bằng **generator**, bỏ qua dòng lỗi bằng **custom exception** và báo cáo lỗi, đo thời gian bằng **context manager**
+- [x] Setup: thêm `ruff`, `pytest` vào dev deps; cấu hình `[tool.ruff]`, `[tool.mypy] strict = true` trong `pyproject.toml`
+- [x] Ticket 1: đọc feed tồn kho từ nhà cung cấp (file lớn) bằng **generator**, bỏ qua dòng lỗi bằng **custom exception** và báo cáo lỗi, đo thời gian bằng **context manager**
 - [ ] Ticket 2: client **async** lấy tồn kho từ nhiều nhà cung cấp song song (`httpx.AsyncClient`, `asyncio.gather`, giới hạn đồng thời bằng `Semaphore`, timeout), decorator **`@retry`** có backoff; giả lập API bằng `httpx.MockTransport` (độ trễ, lỗi ngẫu nhiên)
-- [ ] Ticket 3: `pytest` cho ticket 1–2 + ghi chú **so sánh asyncio với Promise/event loop của Node** → **đầu ra tuần 3–4 gốc**
+- [ ] Ticket 3: `pytest` cho ticket 1–2 + ghi chú **giải thích event loop của asyncio** (khi nào chạy song song thật, khi nào bị chặn) → **đầu ra tuần 3–4 gốc** (test ticket 1 đã có: 41 test trong `tuan03/test_feed_report.py`)
 - [ ] Quiz bẫy Python (5 câu)
 - [ ] LeetCode: 0/2
 
@@ -65,6 +65,7 @@ Tuần 1–2 (xong 21/12/2026): kiểu dữ liệu, comprehension, function, cla
 ## Nhật ký
 | Ngày | Đã làm | Ghi nhớ |
 |---|---|---|
+| 23/12/2026 | Setup ruff + pytest + mypy strict; **Ticket 1** `tuan03/feed_report.py`: generator đọc feed 1 triệu dòng (2,3s, 27MB), `InvalidRowError` có số dòng, `timer` (`@contextmanager` + class), CLI `--errors-out`; 41 test | Lỗi có thể **yield như giá trị** (`FeedRow \| InvalidRowError`) để generator không chết; muốn bắt `csv.Error` từng dòng phải dùng `while True` + `next()` vì `for` không bắt lỗi giữa chừng; `errors="replace"` biến byte hỏng thành `\ufffd` mà không báo, phải tự kiểm tra; `int()` nhận cả `"1_000"` và chữ số không phải ASCII |
 | 23/12/2026 | Buổi 10: exception (`try/except/else/finally`, `raise`, custom exception kế thừa `Exception`). **Đổi cách học sang ticket + code review, nén Giai đoạn 1 còn khoảng 8 tuần.** | Python có nhiều nhánh `except` theo loại lỗi (TS chỉ một `catch` + `instanceof`), có thêm `else` khi không lỗi; `finally` chạy cả khi đã `return`; lỗi nghiệp vụ nên là class riêng (`OutOfStockError(Exception)`) như `NotFoundException` bên NestJS |
 | 22/12/2026 | Buổi 9: type hints không được kiểm tra khi chạy, `mypy` (`uv add --dev mypy`), thu hẹp kiểu `str \| None`, `mypy --strict` trên CLI, `__all__` | Python chạy cả khi sai kiểu (`"1000" * 2` → `"10001000"`), muốn kiểm tra phải chạy `mypy` như `tsc`; `if x is None: return ...` thu hẹp kiểu như `strictNullChecks`; mypy kiểm tra kiểu chứ không kiểm tra nội dung dữ liệu (`row["make"]` lọt qua), dữ liệu từ ngoài cần validate lúc chạy (Pydantic, tuần 5–6) |
 | 21/12/2026 | Buổi 8: LeetCode Top K Frequent Elements; CLI lọc hãng không phân biệt hoa thường (`find_by_brand`). **Xong tuần 1–2.** | `sorted(..., key=lambda x: ..., reverse=True)`: `key` trả về "điểm" của 1 phần tử, không phải hàm so sánh 2 phần tử như TS; `lambda` = arrow function một dòng; `dict.values()` chỉ lấy value, `list(d)` lấy key; sửa logic ở service (`find_by_brand`) chứ không ở controller (`cli.py`), `.lower()` cả hai vế |

@@ -2,7 +2,7 @@
 
 ## Phần 0: Setup tooling (khoảng 10')
 
-Như setup ESLint + Prettier + Jest cho một repo TS mới:
+Thiết lập lint, format, kiểm tra kiểu và test cho repo:
 
 - Thêm dev deps: `ruff`, `pytest` (`uv add --dev ...`).
 - Trong `pyproject.toml`:
@@ -15,25 +15,30 @@ Tài liệu: https://docs.astral.sh/ruff/configuration/ · https://mypy.readthed
 
 ---
 
-## Cheat sheet TS → Python cho ticket này
+## Cheat sheet cho ticket này
 
-| Nhu cầu | TS / Node | Python |
-|---|---|---|
-| Sinh giá trị lười (lazy) | `function* gen() { yield x }` | `def gen(): yield x` (hàm có `yield` tự thành generator) |
-| Kiểu của generator | `Generator<T>` / `Iterable<T>` | `Iterator[T]` hoặc `Iterable[T]` từ `collections.abc` |
-| Biểu thức lười | (không có sẵn) | `(f(x) for x in xs)`: ngoặc tròn, không tạo list |
-| Đọc file từng dòng | `readline.createInterface(stream)` | `for line in file:` / `csv.reader(file)` đã lười sẵn |
-| Dọn tài nguyên | `try/finally`, TS 5.2 `using` | `with ...:` (context manager) |
-| Tự viết context manager | `[Symbol.dispose]()` | `@contextlib.contextmanager` + `yield`, hoặc class có `__enter__`/`__exit__` |
-| Đo thời gian | `performance.now()` | `time.perf_counter()` |
-| Lỗi có nguyên nhân | `new Error(msg, { cause: e })` | `raise MyError(msg) from e` |
-| Lỗi mang dữ liệu | `class E extends Error { constructor(public line: number) }` | `class E(Exception)` + `__init__` gọi `super().__init__(msg)` |
-| Object bất biến | `readonly` / `Object.freeze` | `@dataclass(frozen=True, slots=True)` |
-| Đếm / cộng dồn theo key | `Map` + `?? 0` | `collections.Counter`, `defaultdict(int)` |
-| Parse ngày ISO | `new Date("2026-12-01")` | `date.fromisoformat("2026-12-01")` (ném `ValueError` nếu sai) |
-| Bộ nhớ tối đa của tiến trình | `process.memoryUsage()` | `resource.getrusage(resource.RUSAGE_SELF).ru_maxrss` (KB trên Linux) |
+**Generator (đọc lười)**
+- Hàm có `yield` tự thành generator. Gọi hàm chưa chạy gì, chỉ chạy khi được duyệt.
+- Kiểu trả về: `Iterator[FeedRow]` (import từ `collections.abc`).
+- `(x for x in xs)` với ngoặc tròn là generator expression: giống list comprehension nhưng không tạo list.
+- `for line in file:` và `csv.reader(file)` vốn đã đọc từng dòng, không nạp cả file.
+- ⚠️ Generator chỉ duyệt được **một lần**. Duyệt lần hai ra rỗng, không báo lỗi.
 
-Điểm khác Node cần nhớ: generator Python **chỉ duyệt được một lần**. Duyệt lần hai sẽ ra rỗng, không báo lỗi.
+**Context manager (`with`)**
+- `with x:` luôn chạy phần dọn dẹp khi ra khỏi khối, kể cả khi có lỗi.
+- Tự viết nhanh nhất: hàm có `@contextmanager` (từ `contextlib`). Code trước `yield` chạy khi vào `with`, code sau `yield` chạy khi ra.
+- Cách khác: class có `__enter__` và `__exit__`.
+- Đo thời gian: `time.perf_counter()`.
+
+**Exception**
+- Lỗi mang thêm dữ liệu: class kế thừa `Exception`, trong `__init__` lưu field rồi gọi `super().__init__(message)`.
+- Nối lỗi gốc: `raise MyError(...) from e`; traceback sẽ hiện cả lỗi gốc lẫn lỗi mới.
+
+**Tiện ích**
+- Dataclass bất biến: `@dataclass(frozen=True, slots=True)`; gán lại field sẽ báo lỗi.
+- Cộng dồn theo key: `collections.Counter` hoặc `defaultdict(int)`, khỏi phải kiểm tra key đã có chưa.
+- Parse ngày: `date.fromisoformat("2026-12-01")`, sai định dạng thì ném `ValueError`.
+- Bộ nhớ tối đa: `resource.getrusage(resource.RUSAGE_SELF).ru_maxrss`, đơn vị KB trên Linux.
 
 ---
 

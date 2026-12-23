@@ -11,8 +11,19 @@ dependencies = []
 
 [tool.uv]
 package = false
+[tool.mypy]
+strict = true
+exclude = ["buoi*"]
+[tool.ruff]
+line-length = 100
+extend-exclude = ["buoi*"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
 
 [dependency-groups]
 dev = [
     "mypy>=2.5.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
 ]
