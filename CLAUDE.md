@@ -53,18 +53,19 @@ Nguyên tắc từ lộ trình gốc: chậm thì giảm phạm vi, **không b�
 
 - [x] Setup: thêm `ruff`, `pytest` vào dev deps; cấu hình `[tool.ruff]`, `[tool.mypy] strict = true` trong `pyproject.toml`
 - [x] Ticket 1: đọc feed tồn kho từ nhà cung cấp (file lớn) bằng **generator**, bỏ qua dòng lỗi bằng **custom exception** và báo cáo lỗi, đo thời gian bằng **context manager**
-- [ ] Ticket 2: client **async** lấy tồn kho từ nhiều nhà cung cấp song song (`httpx.AsyncClient`, `asyncio.gather`, giới hạn đồng thời bằng `Semaphore`, timeout), decorator **`@retry`** có backoff; giả lập API bằng `httpx.MockTransport` (độ trễ, lỗi ngẫu nhiên)
-- [ ] Ticket 3: `pytest` cho ticket 1–2 + ghi chú **giải thích event loop của asyncio** (khi nào chạy song song thật, khi nào bị chặn) → **đầu ra tuần 3–4 gốc** (test ticket 1 đã có: 41 test trong `tuan03/test_feed_report.py`)
+- [x] Ticket 2: client **async** lấy tồn kho từ nhiều nhà cung cấp song song (`httpx.AsyncClient`, `asyncio.gather`, giới hạn đồng thời bằng `Semaphore`, timeout), decorator **`@retry`** có backoff; giả lập API bằng `httpx.MockTransport` (độ trễ, lỗi ngẫu nhiên)
+- [ ] Ticket 3: `pytest` cho ticket 1–2 + ghi chú **giải thích event loop của asyncio** (khi nào chạy song song thật, khi nào bị chặn) → **đầu ra tuần 3–4 gốc** (test ticket 1 đã có: 41 test trong `tuan03/test_feed_report.py`; nguyên liệu ghi chú: thí nghiệm `--blocking` của ticket 2, đã phân tích timeline 25/12)
 - [ ] Quiz bẫy Python (5 câu)
 - [ ] LeetCode: 0/2
 
 Tuần 1–2 (xong 21/12/2026): kiểu dữ liệu, comprehension, function, class, dataclass, module/package, 5 bài LeetCode, CLI `buoi06/cli.py`.
 
-Để sau (đã ghi nhận): tiền dùng `Decimal` hoặc số nguyên thay vì float (Project 1); bucket sort cho Top K Frequent.
+Để sau (đã ghi nhận): tiền dùng `Decimal` hoặc số nguyên thay vì float (Project 1); bucket sort cho Top K Frequent; ticket 2: `parse_page` ép kiểu (`str()`/`int()`) thay vì kiểm tra kiểu → làm bằng Pydantic tuần 4–5, đếm request phía client thay vì dùng `api.calls` của server giả.
 
 ## Nhật ký
 | Ngày | Đã làm | Ghi nhớ |
 |---|---|---|
+| 25/12/2026 | **Ticket 2** `tuan03/inventory_sync.py`: `@retry` async có backoff + jitter (giữ chữ ký bằng `ParamSpec`), `TransientError`/`PermanentError`, `Semaphore`, deadline mỗi nhà cung cấp, `TaskGroup`, Ctrl+C thoát gọn. Song song 8,0s so với tuần tự 14,4s | `await` chỉ nhường quyền khi thứ được chờ thật sự phải đợi (MockTransport + `time.sleep` thì không bao giờ nhường); `asyncio.timeout` chỉ gửi lệnh hủy, lệnh hủy có tác dụng ở lần nhường kế tiếp, nên code chặn làm hỏng cả timeout (mazda-hp treo 30s vẫn ok, nhà khác timeout oan); timeout mỗi lần thử nằm trong `@retry`, deadline tổng nằm ngoài, deadline tính sau khi có chỗ trong `Semaphore` |
 | 23/12/2026 | Setup ruff + pytest + mypy strict; **Ticket 1** `tuan03/feed_report.py`: generator đọc feed 1 triệu dòng (2,3s, 27MB), `InvalidRowError` có số dòng, `timer` (`@contextmanager` + class), CLI `--errors-out`; 41 test | Lỗi có thể **yield như giá trị** (`FeedRow \| InvalidRowError`) để generator không chết; muốn bắt `csv.Error` từng dòng phải dùng `while True` + `next()` vì `for` không bắt lỗi giữa chừng; `errors="replace"` biến byte hỏng thành `\ufffd` mà không báo, phải tự kiểm tra; `int()` nhận cả `"1_000"` và chữ số không phải ASCII |
 | 23/12/2026 | Buổi 10: exception (`try/except/else/finally`, `raise`, custom exception kế thừa `Exception`). **Đổi cách học sang ticket + code review, nén Giai đoạn 1 còn khoảng 8 tuần.** | Python có nhiều nhánh `except` theo loại lỗi (TS chỉ một `catch` + `instanceof`), có thêm `else` khi không lỗi; `finally` chạy cả khi đã `return`; lỗi nghiệp vụ nên là class riêng (`OutOfStockError(Exception)`) như `NotFoundException` bên NestJS |
 | 22/12/2026 | Buổi 9: type hints không được kiểm tra khi chạy, `mypy` (`uv add --dev mypy`), thu hẹp kiểu `str \| None`, `mypy --strict` trên CLI, `__all__` | Python chạy cả khi sai kiểu (`"1000" * 2` → `"10001000"`), muốn kiểm tra phải chạy `mypy` như `tsc`; `if x is None: return ...` thu hẹp kiểu như `strictNullChecks`; mypy kiểm tra kiểu chứ không kiểm tra nội dung dữ liệu (`row["make"]` lọt qua), dữ liệu từ ngoài cần validate lúc chạy (Pydantic, tuần 5–6) |
