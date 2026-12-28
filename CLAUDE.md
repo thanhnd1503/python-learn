@@ -60,8 +60,10 @@ Nguyên tắc từ lộ trình gốc: chậm thì giảm phạm vi, **không b�
 - [x] Ticket 1: đọc feed tồn kho từ nhà cung cấp (file lớn) bằng **generator**, bỏ qua dòng lỗi bằng **custom exception** và báo cáo lỗi, đo thời gian bằng **context manager**
 - [x] Ticket 2: client **async** lấy tồn kho từ nhiều nhà cung cấp song song (`httpx.AsyncClient`, `asyncio.gather`, giới hạn đồng thời bằng `Semaphore`, timeout), decorator **`@retry`** có backoff; giả lập API bằng `httpx.MockTransport` (độ trễ, lỗi ngẫu nhiên)
 - [x] Ticket 3: `pytest` cho ticket 1–2 (63 test, khoảng 0,9s) + ghi chú event loop `tuan03/EVENT_LOOP.md` → **đầu ra tuần 3–4 gốc**. Ticket này Claude viết code và ghi chú theo yêu cầu, tôi đọc lại
-- [ ] Quiz bẫy Python (5 câu)
-- [ ] LeetCode: 0/2
+- [x] Quiz bẫy Python (5 câu): đúng 2/5 (mutable default, `is` vs `==`), đã ôn lại 3 câu sai (closure late binding, generator đọc một lần, thiếu `await`)
+- [x] LeetCode: 2/2, dạng sliding window: 643 Maximum Average Subarray I, 1456 Maximum Number of Vowels (tôi nêu thuật toán, Claude viết code)
+
+**Tuần 3 xong 28/12/2026.** Tiếp theo: tuần 4–5 (FastAPI + Pydantic v2 + SQLAlchemy async + PostgreSQL, khung Project 1).
 
 Tuần 1–2 (xong 21/12/2026): kiểu dữ liệu, comprehension, function, class, dataclass, module/package, 5 bài LeetCode, CLI `buoi06/cli.py`.
 
@@ -70,6 +72,7 @@ Tuần 1–2 (xong 21/12/2026): kiểu dữ liệu, comprehension, function, cla
 ## Nhật ký
 | Ngày | Đã làm | Ghi nhớ |
 |---|---|---|
+| 28/12/2026 | Quiz bẫy Python, LeetCode 643 và 1456 (sliding window), bắt bug deadline/`Semaphore`. Đổi cách học: Claude viết code, tôi nắm cốt lõi và tập bắt bug. **Xong tuần 3.** | `lambda`/`def` chỉ cất công thức, thân hàm chạy khi có `()` và lúc đó mới tìm giá trị biến; gọi hàm async thiếu `await` chỉ nhận coroutine nên `if` luôn đúng; generator đọc một lần là cạn, lần sau rỗng mà không báo lỗi. Sliding window: cộng phần vào, trừ phần ra, không tính lại từ đầu |
 | 28/12/2026 | **Ticket 3** (Claude viết, tôi đọc lại): `tuan03/test_inventory_sync.py` 22 test cho `@retry`, `fetch_page`, `fetch_all`, `sync_all`, `stock_by_brand`; thêm `_sleep` vào `inventory_sync.py` để test không chờ thật; ghi chú `tuan03/EVENT_LOOP.md` | Tham số của decorator (`@retry(attempts=ATTEMPTS)`) được đọc một lần lúc import nên monkeypatch hằng số sau đó không có tác dụng, còn hằng số dùng trong thân hàm thì có; test giới hạn đồng thời phải so `peak == 2`, không phải `<= 2`, vì chạy tuần tự cũng lọt; asyncio là đồng thời trên một luồng: chờ I/O bằng thư viện chặn thì dùng `asyncio.to_thread`, nặng CPU thì dùng nhiều process vì có GIL |
 | 25/12/2026 | **Ticket 2** `tuan03/inventory_sync.py`: `@retry` async có backoff + jitter (giữ chữ ký bằng `ParamSpec`), `TransientError`/`PermanentError`, `Semaphore`, deadline mỗi nhà cung cấp, `TaskGroup`, Ctrl+C thoát gọn. Song song 8,0s so với tuần tự 14,4s | `await` chỉ nhường quyền khi thứ được chờ thật sự phải đợi (MockTransport + `time.sleep` thì không bao giờ nhường); `asyncio.timeout` chỉ gửi lệnh hủy, lệnh hủy có tác dụng ở lần nhường kế tiếp, nên code chặn làm hỏng cả timeout (mazda-hp treo 30s vẫn ok, nhà khác timeout oan); timeout mỗi lần thử nằm trong `@retry`, deadline tổng nằm ngoài, deadline tính sau khi có chỗ trong `Semaphore` |
 | 23/12/2026 | Setup ruff + pytest + mypy strict; **Ticket 1** `tuan03/feed_report.py`: generator đọc feed 1 triệu dòng (2,3s, 27MB), `InvalidRowError` có số dòng, `timer` (`@contextmanager` + class), CLI `--errors-out`; 41 test | Lỗi có thể **yield như giá trị** (`FeedRow \| InvalidRowError`) để generator không chết; muốn bắt `csv.Error` từng dòng phải dùng `while True` + `next()` vì `for` không bắt lỗi giữa chừng; `errors="replace"` biến byte hỏng thành `\ufffd` mà không báo, phải tự kiểm tra; `int()` nhận cả `"1_000"` và chữ số không phải ASCII |
