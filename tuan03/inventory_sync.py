@@ -42,6 +42,10 @@ SUPPLIER_DEADLINE = 8.0  # giây, cho CẢ nhà cung cấp: mọi trang, mọi l
 P = ParamSpec("P")  # "chỗ trống" cho toàn bộ tham số của hàm được bọc
 T = TypeVar("T")  # "chỗ trống" cho kiểu trả về của hàm được bọc
 
+# Tên riêng cho sleep của @retry: test thay tên này để không phải chờ thật, mà không
+# đụng tới asyncio.sleep ở nơi khác.
+_sleep = asyncio.sleep
+
 # Tên ngắn cho "hàm async nhận tham số P, trả về T".
 AsyncFunc = Callable[P, Coroutine[Any, Any, T]]
 
@@ -130,7 +134,7 @@ def retry(
                         raise  # hết lượt: ném lại đúng lỗi vừa bắt
                 # Backoff: base, base*2, base*4... Jitter: lấy ngẫu nhiên 50-100% mức đó.
                 backoff = base_delay * 2 ** (attempt - 1)
-                await asyncio.sleep(backoff * random.uniform(0.5, 1.0))
+                await _sleep(backoff * random.uniform(0.5, 1.0))
             raise AssertionError("không bao giờ tới đây")  # để mypy biết hàm luôn trả về T
 
         return wrapper
