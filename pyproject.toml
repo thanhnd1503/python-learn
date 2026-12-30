@@ -13,9 +13,14 @@ dependencies = [
 
 [tool.uv]
 package = false
+
+[tool.uv.workspace]
+members = [
+    "project1",
+]
 [tool.mypy]
 strict = true
-exclude = ["buoi*"]
+exclude = ["buoi*", "^project1/"]  # project1 có cấu hình riêng
 [tool.ruff]
 line-length = 100
 src = [".", "tuan*"]
@@ -27,6 +32,7 @@ select = ["E", "F", "I", "UP", "B", "SIM"]
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tuan*"]  # project1 có bộ test riêng, chạy trong thư mục project1
 
 [dependency-groups]
 dev = [

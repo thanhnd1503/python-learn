@@ -11,3 +11,6 @@ wheels/
 
 # Dữ liệu sinh ra (lớn, không commit)
 tuan03/data/
+
+# Biến môi trường thật (có mật khẩu)
+.env

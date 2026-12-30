@@ -1,0 +1,24 @@
+# PostgreSQL cho Project 1. Chạy: docker compose up -d
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: dealer
+      POSTGRES_PASSWORD: dealer
+      POSTGRES_DB: dealer
+    ports:
+      # Cổng 5432 trên máy đã có project khác dùng, nên đổi sang 5433.
+      # Chỉ mở cho 127.0.0.1, máy khác trong mạng không kết nối được.
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Script trong thư mục này chỉ chạy lần đầu, khi volume còn trống.
+      - ./docker/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dealer -d dealer"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  pgdata:

@@ -53,17 +53,16 @@ Project 1: trích xuất thông tin từ hồ sơ khách hàng (email/báo giá/
 Song song: LeetCode 2 bài/tuần (LeetCode 75, bằng Python); mỗi tuần ghi lại một điều đã học.
 Nguyên tắc từ lộ trình gốc: chậm thì giảm phạm vi, **không bỏ project, không bỏ eval**. Cuối mỗi tháng tự hỏi: đã làm ra gì chạy được, đang chậm ở đâu, tháng sau bỏ bớt gì.
 
-## Tiến độ: Giai đoạn 1 · Tuần 3 (Advanced Python qua bài thực tế), 23–31/12/2026
-Đã học theo cách cũ: Buổi 9 (type hints, `mypy --strict`, `__all__`), Buổi 10 (exception: `try/except/else/finally`, `raise`, custom exception; `buoi10/sell.py` bỏ dở, gộp vào ticket 1).
+## Tiến độ: Giai đoạn 1 · Tuần 4–5 (khung Project 1), từ 29/12/2026
+Thư mục `project1/` (package `dealer`, uv workspace member, dùng chung `.venv`). Lệnh chạy **trong `project1/`**: `docker compose up -d --wait`, `uv run uvicorn dealer.main:create_app --factory --reload`, `uv run pytest`, `uv run mypy src tests`. PostgreSQL ở cổng **5433** (5432 đã có project khác), DB `dealer` (dev) và `dealer_test` (pytest).
 
-- [x] Setup: thêm `ruff`, `pytest` vào dev deps; cấu hình `[tool.ruff]`, `[tool.mypy] strict = true` trong `pyproject.toml`
-- [x] Ticket 1: đọc feed tồn kho từ nhà cung cấp (file lớn) bằng **generator**, bỏ qua dòng lỗi bằng **custom exception** và báo cáo lỗi, đo thời gian bằng **context manager**
-- [x] Ticket 2: client **async** lấy tồn kho từ nhiều nhà cung cấp song song (`httpx.AsyncClient`, `asyncio.gather`, giới hạn đồng thời bằng `Semaphore`, timeout), decorator **`@retry`** có backoff; giả lập API bằng `httpx.MockTransport` (độ trễ, lỗi ngẫu nhiên)
-- [x] Ticket 3: `pytest` cho ticket 1–2 (63 test, khoảng 0,9s) + ghi chú event loop `tuan03/EVENT_LOOP.md` → **đầu ra tuần 3–4 gốc**. Ticket này Claude viết code và ghi chú theo yêu cầu, tôi đọc lại
-- [x] Quiz bẫy Python (5 câu): đúng 2/5 (mutable default, `is` vs `==`), đã ôn lại 3 câu sai (closure late binding, generator đọc một lần, thiếu `await`)
-- [x] LeetCode: 2/2, dạng sliding window: 643 Maximum Average Subarray I, 1456 Maximum Number of Vowels (tôi nêu thuật toán, Claude viết code)
+- [x] Ticket 4: docker-compose PostgreSQL, FastAPI `create_app` + `lifespan`, `Settings` (pydantic-settings, `SecretStr`, chỉ nhận `postgresql+asyncpg`), `GET /health` (200/503, timeout), `GET /version` (tôi tự viết); 11 test
+- [ ] Ticket 5: model SQLAlchemy 2.0 async cho Khách hàng, Xe, Hồ sơ + migration đầu tiên bằng Alembic
+- [ ] Ticket 6: API CRUD (schema Pydantic v2, phân trang, lỗi 404/409), test trên DB test
+- [ ] Ticket 7: ghi chú khác biệt PostgreSQL so với MySQL + bắt bug cả tuần
+- [ ] LeetCode: 0/2
 
-**Tuần 3 xong 28/12/2026.** Tiếp theo: tuần 4–5 (FastAPI + Pydantic v2 + SQLAlchemy async + PostgreSQL, khung Project 1).
+Tuần 3 (xong 28/12/2026): generator, custom exception, context manager, async/await, `httpx`, `@retry`, `Semaphore`, `TaskGroup`; 63 test; ghi chú `tuan03/EVENT_LOOP.md`; quiz 2/5; LeetCode 643, 1456.
 
 Tuần 1–2 (xong 21/12/2026): kiểu dữ liệu, comprehension, function, class, dataclass, module/package, 5 bài LeetCode, CLI `buoi06/cli.py`.
 
@@ -72,6 +71,7 @@ Tuần 1–2 (xong 21/12/2026): kiểu dữ liệu, comprehension, function, cla
 ## Nhật ký
 | Ngày | Đã làm | Ghi nhớ |
 |---|---|---|
+| 30/12/2026 | **Ticket 4** khung Project 1 (`project1/`): PostgreSQL bằng docker compose (cổng 5433), FastAPI `create_app` + `lifespan`, `Settings` bằng pydantic-settings, `/health` 200/503, tự viết `/version`. Học uvicorn/ASGI, đọc lỗi theo status code, bắt bug `.env` | uvicorn là server lo mạng và event loop, FastAPI là app; mỗi request là một coroutine nên `async def` không được gọi code chặn (dùng `asyncpg`); 422 = input sai (đọc `loc`/`msg`), 500 = code lỗi (traceback trong terminal uvicorn, đọc từ dưới lên), 503 = phụ thuộc hỏng (xem `WARNING`); `env_file=".env"` tính từ thư mục đang chạy lệnh, production dùng biến môi trường thật |
 | 28/12/2026 | Quiz bẫy Python, LeetCode 643 và 1456 (sliding window), bắt bug deadline/`Semaphore`. Đổi cách học: Claude viết code, tôi nắm cốt lõi và tập bắt bug. **Xong tuần 3.** | `lambda`/`def` chỉ cất công thức, thân hàm chạy khi có `()` và lúc đó mới tìm giá trị biến; gọi hàm async thiếu `await` chỉ nhận coroutine nên `if` luôn đúng; generator đọc một lần là cạn, lần sau rỗng mà không báo lỗi. Sliding window: cộng phần vào, trừ phần ra, không tính lại từ đầu |
 | 28/12/2026 | **Ticket 3** (Claude viết, tôi đọc lại): `tuan03/test_inventory_sync.py` 22 test cho `@retry`, `fetch_page`, `fetch_all`, `sync_all`, `stock_by_brand`; thêm `_sleep` vào `inventory_sync.py` để test không chờ thật; ghi chú `tuan03/EVENT_LOOP.md` | Tham số của decorator (`@retry(attempts=ATTEMPTS)`) được đọc một lần lúc import nên monkeypatch hằng số sau đó không có tác dụng, còn hằng số dùng trong thân hàm thì có; test giới hạn đồng thời phải so `peak == 2`, không phải `<= 2`, vì chạy tuần tự cũng lọt; asyncio là đồng thời trên một luồng: chờ I/O bằng thư viện chặn thì dùng `asyncio.to_thread`, nặng CPU thì dùng nhiều process vì có GIL |
 | 25/12/2026 | **Ticket 2** `tuan03/inventory_sync.py`: `@retry` async có backoff + jitter (giữ chữ ký bằng `ParamSpec`), `TransientError`/`PermanentError`, `Semaphore`, deadline mỗi nhà cung cấp, `TaskGroup`, Ctrl+C thoát gọn. Song song 8,0s so với tuần tự 14,4s | `await` chỉ nhường quyền khi thứ được chờ thật sự phải đợi (MockTransport + `time.sleep` thì không bao giờ nhường); `asyncio.timeout` chỉ gửi lệnh hủy, lệnh hủy có tác dụng ở lần nhường kế tiếp, nên code chặn làm hỏng cả timeout (mazda-hp treo 30s vẫn ok, nhà khác timeout oan); timeout mỗi lần thử nằm trong `@retry`, deadline tổng nằm ngoài, deadline tính sau khi có chỗ trong `Semaphore` |
