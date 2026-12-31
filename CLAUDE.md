@@ -57,7 +57,7 @@ Nguyên tắc từ lộ trình gốc: chậm thì giảm phạm vi, **không b�
 Thư mục `project1/` (package `dealer`, uv workspace member, dùng chung `.venv`). Lệnh chạy **trong `project1/`**: `docker compose up -d --wait`, `uv run uvicorn dealer.main:create_app --factory --reload`, `uv run pytest`, `uv run mypy src tests`. PostgreSQL ở cổng **5433** (5432 đã có project khác), DB `dealer` (dev) và `dealer_test` (pytest).
 
 - [x] Ticket 4: docker-compose PostgreSQL, FastAPI `create_app` + `lifespan`, `Settings` (pydantic-settings, `SecretStr`, chỉ nhận `postgresql+asyncpg`), `GET /health` (200/503, timeout), `GET /version` (tôi tự viết); 11 test
-- [ ] Ticket 5: model SQLAlchemy 2.0 async cho Khách hàng, Xe, Hồ sơ + migration đầu tiên bằng Alembic
+- [ ] Ticket 5: model SQLAlchemy 2.0 async cho Khách hàng, Xe, Hồ sơ + migration đầu tiên bằng Alembic (**đang dở 31/12**: code + 22 test xong, đã giải thích code; còn trả lời câu "Bắt bug" cuối `project1/TICKET_5.md`, rồi ghi Nhật ký)
 - [ ] Ticket 6: API CRUD (schema Pydantic v2, phân trang, lỗi 404/409), test trên DB test
 - [ ] Ticket 7: ghi chú khác biệt PostgreSQL so với MySQL + bắt bug cả tuần
 - [ ] LeetCode: 0/2

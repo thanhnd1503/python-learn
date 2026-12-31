@@ -11,7 +11,7 @@ from fastapi import FastAPI
 
 from dealer.api import health
 from dealer.config import Settings, get_settings
-from dealer.db import create_engine
+from dealer.db import create_engine, create_session_factory
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -22,6 +22,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     async def lifespan(app: FastAPI) -> AsyncGenerator[None]:
         # Trước yield: chạy một lần lúc khởi động. Sau yield: lúc tắt.
         app.state.engine = create_engine(settings)
+        app.state.session_factory = create_session_factory(app.state.engine)
         try:
             yield
         finally:

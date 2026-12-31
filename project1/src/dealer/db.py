@@ -3,7 +3,12 @@
 import asyncio
 
 from sqlalchemy import text
-from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
+from sqlalchemy.ext.asyncio import (
+    AsyncEngine,
+    AsyncSession,
+    async_sessionmaker,
+    create_async_engine,
+)
 
 from dealer.config import Settings
 
@@ -24,3 +29,13 @@ async def ping(engine: AsyncEngine, timeout: float) -> None:
     """
     async with asyncio.timeout(timeout), engine.connect() as conn:
         await conn.execute(text("SELECT 1"))
+
+
+def create_session_factory(engine: AsyncEngine) -> async_sessionmaker[AsyncSession]:
+    """Tạo "khuôn" để mở AsyncSession. Mỗi request (hoặc mỗi việc) mở một session riêng.
+
+    expire_on_commit=False: sau commit vẫn đọc được thuộc tính của object đã nạp.
+    Nếu để mặc định (True), đọc thuộc tính sau commit sẽ khiến SQLAlchemy âm thầm
+    chạy SELECT, mà trong async thì không được: báo lỗi MissingGreenlet.
+    """
+    return async_sessionmaker(engine, expire_on_commit=False)
